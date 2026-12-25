@@ -1,3 +1,5 @@
+import '@fontsource/cmu-sans-serif/500.css';
+import '@fontsource/cmu-sans-serif/500-italic.css';
 import './style.css';
 import { BaseSpherePicker } from './scene/basePicker';
 import { FiberViewer, type FiberStyle } from './scene/viewer';
@@ -144,15 +146,15 @@ function write(selector: string, text: string): void {
 
 function signed(value: number, digits: number): string {
   const text = Math.abs(value).toFixed(digits);
-  return (value < 0 && Number(text) !== 0 ? '\u2212' : '\u2007') + text;
+  return (value < 0 && Number(text) !== 0 ? '\u2212' : '') + text;
 }
 
 function vector(components: readonly number[]): string {
-  return components.map((value) => signed(value, 3)).join(' ');
+  return `(${components.map((value) => signed(value, 3)).join(', ')})`;
 }
 
 function degrees(value: number): string {
-  return `${signed(value, 1).trim()}\u00b0`;
+  return `${signed(value, 1)}\u00b0`;
 }
 
 let updatePending = false;

@@ -17,14 +17,14 @@ z₂ = x₃ + i x₄, with |z₁|² + |z₂|² = 1. The Hopf map sends it to
 ```
 
 which is a unit vector in R³. Multiplying both z₁ and z₂ by e^{it} does not change the result, so
-every point n of S² has a whole circle of preimages, its *fiber*. For n with colatitude θ and
+every point n of S² has a whole circle of preimages, its fiber. For n with colatitude θ and
 azimuth φ, the fiber is
 
 ```
 z₁ = cos(θ/2) e^{i(t + φ)},   z₂ = sin(θ/2) e^{it},   0 ≤ t < 2π
 ```
 
-This is a great circle of S³. Any two distinct fibers are disjoint and linked exactly once.
+This is a great circle of S³. Any two distinct fibers are disjoint, and linked exactly once.
 
 ## The projection
 
@@ -34,31 +34,33 @@ S³ is projected from N = (0, 0, 0, 1) onto R³:
 σ(x₁, x₂, x₃, x₄) = (x₁, x₂, x₃) / (1 − x₄)
 ```
 
-Stereographic projection preserves angles and sends circles to circles, or to lines if they pass
+Stereographic Projection preserves angles and sends circles to circles, or to lines if they pass
 through N. The consequences visible in the viewer:
 
-- The fiber over n has a circular image of radius 1 / cos(θ/2).
-- The fibers over one parallel of S² fill a torus of revolution about the x₃ axis, with radii
-  1 / cos(θ/2) and tan(θ/2). The equator gives the Clifford torus. Different parallels give nested
-  tori.
-- With fibers oriented by increasing t and R³ by (x₁, x₂, x₃), the linking number is +1. In linked
-  pair mode the readout is a numerical evaluation of the Gauss integral on the two curves.
+a) The fiber over n has a circular image of radius 1 / cos(θ/2).
+
+b) The fibers over one parallel of S² fill a torus of revolution about the x₃ axis, with radii
+1 / cos(θ/2) and tan(θ/2). The equator gives the clifford torus. Different parallels give nested
+tori.
+
+c) With fibers oriented by increasing t and R³ by (x₁, x₂, x₃), the linking number is +1. In linked
+pair mode the readout is a numerical evaluation of the gauss integral on the two curves.
 
 ### Distortion near the pole
 
 Lengths are scaled by 1 / (1 − x₄), which is unbounded as x₄ → 1. Since z₁ = 0 at N, the north pole
-of S³ lies over the **south** pole of S². As the selected latitude approaches −90° the image circles
+of S³ lies over the south pole of S². As the selected latitude approaches −90° the image circles
 grow without bound, and at −90° the image is the x₃ axis. The size of such a curve says nothing about
 the fiber: all fibers have length 2π in S³.
 
 Curves are therefore cut at |p| = 8. A fiber that crosses this radius (latitude below about −61.5°)
 is drawn as an open arc with tapered ends, the readout says that it is cut, and its linking number is
 not evaluated. Samples are equally spaced along the image rather than in t, which would leave large
-gaps near N. For x₄ > 0, 1 − x₄ is computed as (x₁² + x₂² + x₃²) / (1 + x₄) to avoid cancellation.
+gaps near N. for x₄ > 0, 1 − x₄ is computed as (x₁² + x₂² + x₃²) / (1 + x₄) to avoid cancellation.
 
 ## Running it
 
-Requires Node 20.19+ or 22.12+.
+Requires node 20.19+ or 22.12+.
 
 ```
 npm install
@@ -82,3 +84,5 @@ src/main.ts                    controls and readouts
 
 `.github/workflows/deploy.yml` tests, builds and publishes `dist/` to GitHub Pages on each push to
 `main`. In the repository settings, set Pages → Source to "GitHub Actions" first.
+
+The interface is set in CMU Sans Serif Medium, distributed under the SIL Open Font License 1.1.

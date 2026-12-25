@@ -4,9 +4,9 @@
   --muted: #6a665c;
   --rule: #cfcabd;
   --accent: #b23a1a;
-  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
   color-scheme: light;
-  font: 13px/1.45 system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font: 500 15px/1.4 'CMU Sans Serif', 'Latin Modern Sans', sans-serif;
+  font-synthesis: none;
   color: var(--ink);
   background: var(--paper);
 }
@@ -57,16 +57,16 @@ section {
 
 h1 {
   margin: 0 0 4px;
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 500;
 }
 
 h2,
 legend {
   margin: 0 0 6px;
   padding: 0;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 500;
 }
 
 p {
@@ -124,7 +124,7 @@ input:focus-visible {
 
 .hint {
   margin-bottom: 10px;
-  font-size: 12px;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -142,13 +142,6 @@ input:focus-visible {
   accent-color: var(--ink);
 }
 
-output,
-dd {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-
 .check {
   display: flex;
   align-items: center;
@@ -163,8 +156,13 @@ dd {
 
 .check span {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
+}
+
+sub {
+  font-size: 0.7em;
+  line-height: 0;
 }
 
 dl {
