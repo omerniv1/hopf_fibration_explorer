@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Interactive viewer for the Hopf fibration under stereographic projection."
+    />
+    <link rel="icon" href="data:," />
+    <title>Hopf fibration</title>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Hopf fibers in R3. Drag to orbit, scroll to zoom."></canvas>
+    <aside id="panel">
+      <form id="controls">
+        <header>
+          <h1>Hopf fibration</h1>
+          <p>
+            Each point <var>n</var> of the sphere S² has a circle of S³ above it. The circles are
+            drawn in R³ by stereographic projection.
+          </p>
+        </header>
+
+        <fieldset class="modes">
+          <legend>Fibers shown</legend>
+          <label><input type="radio" name="mode" value="pair" />Linked pair</label>
+          <label><input type="radio" name="mode" value="torus" checked />Torus</label>
+          <label><input type="radio" name="mode" value="nested" />Nested tori</label>
+        </fieldset>
+
+        <section>
+          <h2>Base point on S²</h2>
+          <canvas id="base-sphere" aria-hidden="true"></canvas>
+          <p class="hint">Drag on the sphere to select, outside it to turn.</p>
+          <label class="slider">
+            <span>Latitude</span><output id="latitude-value"></output>
+            <input id="latitude" type="range" min="-90" max="90" step="0.1" value="15" />
+          </label>
+          <label class="slider">
+            <span>Longitude</span><output id="longitude-value"></output>
+            <input id="longitude" type="range" min="0" max="360" step="0.1" value="40" />
+          </label>
+          <label class="slider" id="separation-row" hidden>
+            <span>Partner separation</span><output id="separation-value"></output>
+            <input id="separation" type="range" min="10" max="180" step="1" value="90" />
+          </label>
+          <label class="slider" id="fiber-count-row">
+            <span>Fibers per torus</span><output id="fiber-count-value"></output>
+            <input id="fiber-count" type="range" min="2" max="36" step="1" value="24" />
+          </label>
+          <label class="check">
+            <input id="show-torus" type="checkbox" checked />Torus surface
+            <span id="torus-note"></span>
+          </label>
+        </section>
+
+        <section>
+          <h2>Selected fiber</h2>
+          <label class="slider">
+            <span>Parameter <var>t</var></span><output id="parameter-value"></output>
+            <input id="parameter" type="range" min="0" max="360" step="0.5" value="300" />
+          </label>
+          <dl>
+            <div><dt>n ∈ S²</dt><dd id="n"></dd></div>
+            <div><dt>q ∈ S³</dt><dd id="q"></dd></div>
+            <div><dt>p ∈ R³</dt><dd id="p"></dd></div>
+            <div><dt>Scale 1/(1 − x₄)</dt><dd id="scale"></dd></div>
+            <div><dt>Image</dt><dd id="image"></dd></div>
+            <div id="linking-row" hidden><dt>Linking number</dt><dd id="linking"></dd></div>
+          </dl>
+        </section>
+
+        <button id="reset-view" type="button">Reset view</button>
+      </form>
+    </aside>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "hopf-fibration-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive viewer for the Hopf fibration S^3 -> S^2 under stereographic projection",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
