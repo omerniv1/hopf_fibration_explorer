@@ -1,4 +1,4 @@
-# hopf-fibration-explorer
+# hopf_fibration_explorer
 
 An interactive view of the Hopf fibration S³ → S². Pick a point on the base sphere and see the
 circle of S³ that lies above it, drawn in R³ by stereographic projection.
@@ -86,3 +86,7 @@ src/main.ts                    controls and readouts
 `main`. In the repository settings, set Pages → Source to "GitHub Actions" first.
 
 The interface is set in CMU Sans Serif Medium, distributed under the SIL Open Font License 1.1.
+
+## License
+
+MIT, see `LICENSE`.

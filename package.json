@@ -1,7 +1,8 @@
 {
-  "name": "hopf-fibration-explorer",
+  "name": "hopf_fibration_explorer",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Interactive viewer for the Hopf fibration S^3 -> S^2 under stereographic projection",
   "type": "module",
   "engines": {
