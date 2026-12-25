@@ -5,8 +5,6 @@ circle of S³ that lies above it, drawn in R³ by stereographic projection.
 
 ![Selecting fibers on the base sphere](assets/demo.gif)
 
-<!-- Placeholder: record a short capture of the running app and save it as assets/demo.gif. -->
-
 ## The map
 
 Write a point of the unit 3-sphere as a pair of complex numbers, z₁ = x₁ + i x₂ and
