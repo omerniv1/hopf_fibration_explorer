@@ -5,6 +5,8 @@ circle of S³ that lies above it, drawn in R³ by stereographic projection.
 
 ![Selecting fibers on the base sphere](assets/demo.gif)
 
+Live demo: https://omerniv1.github.io/hopf_fibration_explorer/
+
 ## The map
 
 Write a point of the unit 3-sphere as a pair of complex numbers, z₁ = x₁ + i x₂ and
